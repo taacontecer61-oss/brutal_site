@@ -1,0 +1,58 @@
+.ticker {
+  background: #1a1a1a;
+  color: #fff;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: 40px;
+}
+
+.label {
+  flex-shrink: 0;
+  background: var(--color-brand);
+  color: #fff !important;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.28rem 0.5rem;
+  border-radius: 2px;
+}
+
+.list {
+  display: flex;
+  gap: var(--space-6);
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-width: none;
+  min-width: 0;
+}
+
+.list::-webkit-scrollbar {
+  display: none;
+}
+
+.list a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  color: #fff;
+  white-space: nowrap;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+.list a:hover {
+  color: #ffd0d0;
+}
+
+.list time {
+  color: #ffb4b4;
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  font-size: var(--fs-xs);
+}
