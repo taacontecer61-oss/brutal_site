@@ -1,0 +1,9 @@
+# Kwanza News
+# O sitemap em /sitemap.xml é gerado pela API a partir dos conteúdos publicados.
+
+User-agent: *
+Allow: /
+
+Disallow: /pesquisa
+
+Sitemap: https://kwanzanews.com/sitemap.xml
