@@ -98,13 +98,11 @@ Na raiz do repositório também pode usar `npm run dev:server`, `npm run db:setu
 | `/arquivo` | Arquivo por data |
 | `/videos`, `/videos/:slug` | Vídeos |
 | `/galeria`, `/galeria/:slug` | Galerias |
-| `/em-direto` | Coberturas em directo (API) ou cronologia demo |
-| `/em-direto/:slug` | Detalhe da cobertura (actualiza a cada 15 s enquanto estiver em directo/pausa) |
 | `/sobre-nos`, `/contactos`, … | Institucionais |
 
 ## Dados e integração (API pública)
 
-O site público lê conteúdos de `/api/public/*` (artigos, categorias, autores, pesquisa, em directo, vídeos e galerias) através de `src/lib/api.ts` e `src/services/content.ts` (funções assíncronas). As visualizações são enviadas para `POST /api/public/events/view` (artigos, coberturas, vídeos e galerias; uma vez por sessão e conteúdo). Os ficheiros multimédia são servidos em `/media/:id/original|thumb`.
+O site público lê conteúdos de `/api/public/*` (artigos, categorias, autores, pesquisa, vídeos e galerias) através de `src/lib/api.ts` e `src/services/content.ts` (funções assíncronas). As visualizações são enviadas para `POST /api/public/events/view` (artigos, vídeos e galerias; uma vez por sessão e conteúdo). Os ficheiros multimédia são servidos em `/media/:id/original|thumb`.
 
 **Desenvolvimento:** arranque a API (`npm run dev:server`) e o site (`npm run dev`). O `vite.config.ts` faz proxy de `/api` e `/media` para `http://127.0.0.1:3001`, tal como o painel. Para apontar para outra origem em produção, defina `VITE_API_URL`; nesse caso a origem do site tem de constar em `CORS_ORIGIN` (ver `server/.env.example`).
 
@@ -117,8 +115,8 @@ O site público lê conteúdos de `/api/public/*` (artigos, categorias, autores,
 | Erro de rede, timeout ou `5xx` | Dados locais de demonstração + aviso (`demo-banner`) |
 | `404` num detalhe | Página «não encontrado» |
 
-Os dados de demonstração continuam em `src/data/*` (acedidos por `src/services/demoContent.ts`) e **não** devem ser tratados como factos jornalísticos. A página `/em-direto` sonda a lista a cada 15 s e o detalhe usa `/api/public/live/:slug/updates?since=` enquanto a cobertura estiver em directo ou em pausa; coberturas encerradas surgem como arquivo.
-Documentação operacional do CMS (liveblog, permissões, analítica, migrações): [`docs/EDITORIAL-OPS.md`](docs/EDITORIAL-OPS.md).
+Os dados de demonstração continuam em `src/data/*` (acedidos por `src/services/demoContent.ts`) e **não** devem ser tratados como factos jornalísticos.
+Documentação operacional do CMS (permissões, analítica, migrações): [`docs/EDITORIAL-OPS.md`](docs/EDITORIAL-OPS.md).
 
 ## SEO
 
@@ -126,7 +124,7 @@ Documentação operacional do CMS (liveblog, permissões, analítica, migraçõe
 - `lang="pt-AO"`
 - JSON-LD (`NewsArticle`, `BreadcrumbList`, `NewsMediaOrganization`)
 - `public/robots.txt`
-- `public/sitemap.xml` gerado em build (`npm run sitemap`): com `API_URL` (ou `VITE_API_URL`) definido, obtém os URLs de `/api/public/sitemap-data` (artigos, categorias, autores, directos, vídeos e galerias); sem `API_URL`, ou se a API falhar, usa a lista local de desenvolvimento. `SITE_URL` altera o domínio base e `SITEMAP_STRICT=1` falha em vez de recorrer à lista local. Exemplo: `API_URL=https://api.kwanzanews.ao npm run sitemap`
+- `public/sitemap.xml` gerado em build (`npm run sitemap`): com `API_URL` (ou `VITE_API_URL`) definido, obtém os URLs de `/api/public/sitemap-data` (artigos, categorias, autores, vídeos e galerias); sem `API_URL`, ou se a API falhar, usa a lista local de desenvolvimento. `SITE_URL` altera o domínio base e `SITEMAP_STRICT=1` falha em vez de recorrer à lista local. Exemplo: `API_URL=https://api.kwanzanews.ao npm run sitemap`
 - Feed RSS anunciado em `index.html` (`<link rel="alternate" type="application/rss+xml" href="/api/public/rss.xml">`); em produção, encaminhe `/api` para o servidor ou ajuste o `href` para a origem da API
 - Página de autor em `/autor/:slug` (API `/api/public/authors/:slug`); o artigo mostra localização, créditos, fontes e galeria quando existem
 
