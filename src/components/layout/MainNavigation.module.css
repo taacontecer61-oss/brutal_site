@@ -1,0 +1,144 @@
+.nav {
+  background: var(--color-brand);
+  color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  min-height: var(--nav-h);
+  width: 100%;
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--nav-h);
+}
+
+.iconBtn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: none;
+  background: transparent;
+  color: #fff;
+  border-radius: var(--radius-sm);
+  flex-shrink: 0;
+}
+
+.iconBtn:last-child {
+  margin-left: auto;
+}
+
+.iconBtn:hover {
+  background: rgba(0, 0, 0, 0.12);
+}
+
+.links {
+  display: none;
+  list-style: none;
+  flex: 1;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.links::-webkit-scrollbar {
+  display: none;
+}
+
+.links a,
+.moreBtn {
+  display: flex;
+  align-items: center;
+  height: var(--nav-h);
+  padding: 0 0.55rem;
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  border: none;
+  background: transparent;
+}
+
+.links a:hover,
+.moreBtn:hover {
+  background: rgba(0, 0, 0, 0.12);
+  color: #fff;
+}
+
+.active {
+  background: rgba(0, 0, 0, 0.18) !important;
+}
+
+.liveLink {
+  color: #ffe8e8 !important;
+}
+
+.more {
+  display: none;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.moreBtn {
+  gap: 0.25rem;
+  cursor: pointer;
+}
+
+.dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  min-width: 200px;
+  background: #fff;
+  color: var(--color-text);
+  list-style: none;
+  margin: 0;
+  padding: var(--space-2) 0;
+  border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  z-index: 60;
+}
+
+.dropdown a {
+  display: block;
+  height: auto;
+  padding: 0.7rem 1rem;
+  color: var(--color-text);
+  text-transform: none;
+  font-weight: 600;
+  font-size: var(--fs-sm);
+  letter-spacing: 0;
+}
+
+.dropdown a:hover {
+  background: var(--color-bg-muted);
+  color: var(--color-brand);
+}
+
+@media (min-width: 1100px) {
+  .menuBtn {
+    display: none;
+  }
+
+  .links {
+    display: flex;
+  }
+
+  .more {
+    display: block;
+  }
+
+  .iconBtn:last-child {
+    margin-left: 0;
+  }
+}

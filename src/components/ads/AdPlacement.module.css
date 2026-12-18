@@ -1,0 +1,64 @@
+.slot {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+}
+
+.kicker {
+  display: block;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  margin-bottom: 0.25rem;
+}
+
+.link {
+  display: block;
+  line-height: 0;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+.leaderboard,
+.infeed {
+  margin-block: var(--space-8);
+}
+
+.leaderboard .image,
+.infeed .image {
+  aspect-ratio: 970 / 250;
+  background: transparent;
+}
+
+.sidebar {
+  width: 100%;
+  max-width: 300px;
+  margin-bottom: var(--space-6);
+}
+
+.sidebar .image {
+  aspect-ratio: 300 / 250;
+}
+
+@media (max-width: 1100px) {
+  .sidebar {
+    max-width: 300px;
+  }
+}
+
+@media (max-width: 768px) {
+  .leaderboard,
+  .infeed {
+    margin-block: var(--space-6);
+  }
+}
